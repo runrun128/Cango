@@ -940,6 +940,105 @@ footer small {
   }
 }
 
+/* =================================
+   CAN GO→ BRAND ASSETS & INTRO
+================================= */
+
+.brand-logo {
+  display: block;
+  width: 175px;
+  height: auto;
+  object-fit: contain;
+}
+
+.hero-arrow {
+  display: block;
+  position: relative;
+  z-index: 2;
+  width: 175px;
+  height: 175px;
+  object-fit: contain;
+  transition: transform .4s ease;
+}
+
+.hero-decoration:hover .hero-arrow {
+  transform: translateX(12px);
+}
+
+.logo-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--yellow);
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .8s ease, visibility .8s ease;
+}
+
+.logo-intro video {
+  display: block;
+  width: min(62vw, 580px);
+  max-height: 72vh;
+  object-fit: contain;
+}
+
+.logo-intro.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#skipIntro {
+  position: absolute;
+  right: 8%;
+  bottom: 40px;
+  padding: 12px 20px;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--ink);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: .25s;
+}
+
+#skipIntro:hover {
+  color: white;
+  background: var(--ink);
+}
+
+@media(max-width: 900px) {
+  .hero-arrow {
+    width: 125px;
+    height: 125px;
+  }
+}
+
+@media(max-width: 600px) {
+  .brand-logo {
+    width: 145px;
+  }
+
+  .hero-arrow {
+    width: 110px;
+    height: 110px;
+  }
+
+  .logo-intro video {
+    width: 76vw;
+    max-height: 68vh;
+  }
+
+  #skipIntro {
+    right: 7%;
+    bottom: 25px;
+  }
+}
+
 /* REDUCED MOTION */
 
 @media(prefers-reduced-motion: reduce) {
@@ -961,11 +1060,19 @@ footer small {
 
 <body>
 
+<!-- CAN GO→ LOGO INTRO -->
+<div class="logo-intro" id="logoIntro" aria-label="CAN GO→">
+  <video id="logoIntroVideo" autoplay muted playsinline preload="auto">
+    <source src="videos/cango-logo-animation.mp4" type="video/mp4">
+  </video>
+  <button id="skipIntro" type="button" aria-label="イントロをスキップ">SKIP →</button>
+</div>
+
 <!-- HEADER -->
 
 <header>
-  <a class="logo" href="index.html">
-    CAN GO<span>→</span>
+  <a class="logo" href="index.html" aria-label="CAN GO→ ホーム">
+    <img src="images/cango-logo.svg" alt="CAN GO→" class="brand-logo">
   </a>
 
   <button
@@ -1011,7 +1118,9 @@ footer small {
 
   </div>
 
-  <div class="hero-decoration">→</div>
+  <div class="hero-decoration" aria-hidden="true">
+    <img src="images/cango-arrow.svg" alt="" class="hero-arrow">
+  </div>
 
 </div>
 
@@ -1305,8 +1414,8 @@ footer small {
 
 <footer>
 
-  <a class="logo" href="index.html">
-    CAN GO<span>→</span>
+  <a class="logo" href="index.html" aria-label="CAN GO→ ホーム">
+    <img src="images/cango-logo.svg" alt="CAN GO→" class="brand-logo">
   </a>
 
   <small>
@@ -1390,6 +1499,62 @@ if ('IntersectionObserver' in window) {
   });
 
 }
+
+// =================================
+// CAN GO→ LOGO INTRO CONTROL
+// =================================
+
+(() => {
+  const intro = document.getElementById('logoIntro');
+  const video = document.getElementById('logoIntroVideo');
+  const skip = document.getElementById('skipIntro');
+
+  if (!intro || !video || !skip) return;
+
+  let finished = false;
+  let fallbackTimer;
+
+  const finishIntro = () => {
+    if (finished) return;
+    finished = true;
+
+    if (fallbackTimer) clearTimeout(fallbackTimer);
+    intro.classList.add('hide');
+    video.pause();
+
+    try {
+      sessionStorage.setItem('cangoIntroPlayed', 'true');
+    } catch (error) {
+      // sessionStorageが使えない環境でもサイト表示は継続
+    }
+  };
+
+  let alreadyPlayed = false;
+  try {
+    alreadyPlayed = sessionStorage.getItem('cangoIntroPlayed') === 'true';
+  } catch (error) {
+    // sessionStorageが使えない場合は通常再生
+  }
+
+  const reducedMotion = window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (alreadyPlayed || reducedMotion) {
+    finishIntro();
+    return;
+  }
+
+  video.addEventListener('ended', finishIntro, { once: true });
+  video.addEventListener('error', finishIntro, { once: true });
+  skip.addEventListener('click', finishIntro, { once: true });
+
+  fallbackTimer = setTimeout(finishIntro, 12000);
+
+  const playPromise = video.play();
+  if (playPromise && typeof playPromise.catch === 'function') {
+    playPromise.catch(finishIntro);
+  }
+})();
 
 </script>
 
