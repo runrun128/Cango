@@ -67,8 +67,11 @@ textarea {
 }
 
 textarea {
-  font: 13px/1.5 ui-monospace, monospace;
   resize: vertical;
+}
+
+#news-json {
+  font: 13px/1.5 ui-monospace, monospace;
 }
 
 button,
@@ -96,13 +99,13 @@ button[type="submit"],
 }
 
 #news-preview {
-  padding-left: 1.3em;
+  padding-left: 0;
+  list-style: none;
 }
 
-#news-preview time {
-  display: inline-block;
-  margin-right: 14px;
-  font-variant-numeric: tabular-nums;
+#news-preview .news-item {
+  padding: 14px 0;
+  border-top: 1px solid #deded8;
 }
 
 #editor-status:empty,

@@ -32,10 +32,11 @@ function markChanged() {
   setStatus('');
 }
 
-function addEntry({ date = '', title = '', url = '' } = {}) {
+function addEntry({ date = '', title = '', body = '', url = '' } = {}) {
   const field = template.content.firstElementChild.cloneNode(true);
   field.querySelector('[name=date]').value = date;
   field.querySelector('[name=title]').value = title;
+  field.querySelector('[name=body]').value = body;
   field.querySelector('[name=url]').value = url;
 
   field.querySelector('[data-remove]').addEventListener('click', () => {
@@ -53,6 +54,7 @@ function updatePreview() {
   const values = entryFields().map(field => ({
     date: field.querySelector('[name=date]').value,
     title: field.querySelector('[name=title]').value,
+    body: field.querySelector('[name=body]').value,
     url: field.querySelector('[name=url]').value
   }));
 

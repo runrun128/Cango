@@ -35,15 +35,17 @@ export function normalizeNews(entries) {
   return entries.map((entry, index) => {
     try {
       if (!entry || typeof entry.title !== 'string' || !entry.title.trim()) {
-        throw new Error('タイトルを入力してください。');
+        throw new Error('見出しを入力してください。');
       }
       if (typeof entry.date !== 'string') throw new Error('日付を入力してください。');
+      if (entry.body !== undefined && typeof entry.body !== 'string') throw new Error('本文を確認してください。');
       if (entry.url !== undefined && typeof entry.url !== 'string') throw new Error('リンクを確認してください。');
 
       const date = normalizeDate(entry.date.trim());
       const title = entry.title.trim();
+      const body = entry.body?.trim();
       const url = normalizeLink(entry.url?.trim());
-      return url ? { date, title, url } : { date, title };
+      return { date, title, ...(body && { body }), ...(url && { url }) };
     } catch (error) {
       throw new Error(`${index + 1}件目　${error.message}`);
     }
@@ -57,7 +59,7 @@ export async function loadNews() {
 }
 
 export function renderNews(list, entries) {
-  const rows = entries.map(({ date, title, url }) => {
+  const rows = entries.map(({ date, title, body, url }) => {
     const row = document.createElement('li');
     row.className = 'news-item';
 
@@ -65,10 +67,29 @@ export function renderNews(list, entries) {
     time.dateTime = date;
     time.textContent = date.replaceAll('-', '.');
 
-    const label = document.createElement(url ? 'a' : 'span');
-    if (url) label.href = new URL(url, siteRoot);
-    label.textContent = title;
-    row.append(time, label);
+    const article = document.createElement('article');
+    article.className = 'news-article';
+
+    const heading = document.createElement('h3');
+    heading.textContent = title;
+    article.append(heading);
+
+    if (body) {
+      const description = document.createElement('p');
+      description.className = 'news-body';
+      description.textContent = body;
+      article.append(description);
+    }
+
+    if (url) {
+      const link = document.createElement('a');
+      link.href = new URL(url, siteRoot);
+      link.textContent = '関連ページへ →';
+      link.setAttribute('aria-label', `${title}の関連ページへ`);
+      article.append(link);
+    }
+
+    row.append(time, article);
     return row;
   });
 

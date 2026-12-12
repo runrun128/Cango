@@ -5,9 +5,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#FFD32D">
-<meta name="description" content="CAN GO→。アイデアを形にし、新しい可能性を生み出すプロジェクトチーム。">
+<meta name="description" content="CAN GO→は日南高校のプロジェクトチームです。ママレンジャーナリング、ポジティブフィンガーなど、身近な課題に向き合う活動を紹介します。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CAN GO→ | 日南高校のプロジェクトチーム">
+<meta property="og:description" content="CAN GO→のプロジェクトや活動、お知らせをご紹介します。">
 
-<title>CAN GO→ | Official Website</title>
+<title>CAN GO→ | 日南高校のプロジェクトチーム</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -159,19 +162,6 @@ h2 {
   margin-bottom: 48px;
 }
 
-.section-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-}
-
-.section-heading small {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--gray);
-  margin-bottom: 58px;
-}
-
 /* ABOUT */
 
 .about {
@@ -315,16 +305,15 @@ h2 {
 
 .projects-list {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 32px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 48px);
 }
 
 /* PROJECT CARD */
 
 .project-card {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0;
+  grid-template-rows: auto minmax(0, 1fr);
   background: white;
   border: 2px solid var(--ink);
   box-shadow: 8px 8px 0 var(--ink);
@@ -341,7 +330,7 @@ h2 {
 /* PROJECT ART */
 
 .project-art {
-  min-height: 350px;
+  min-height: clamp(220px, 26vw, 340px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -412,7 +401,7 @@ h2 {
   padding: 45px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  align-items: start;
   min-width: 0;
 }
 
@@ -448,7 +437,8 @@ h2 {
   font-weight: 900;
   letter-spacing: 1px;
   padding-bottom: 5px;
-  width: max-content;
+  margin-top: auto;
+  max-width: 100%;
   transition: .2s;
 }
 
@@ -518,31 +508,21 @@ h2 {
 
 .news-list {
   border-top: 2px solid var(--ink);
+  list-style: none;
 }
 
 .news-item {
-  display: flex;
-  align-items: center;
-  gap: 35px;
-  padding: 24px 5px;
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 12px 22px;
+  padding: 22px 0;
   border-bottom: 1px solid var(--line);
-  font-size: 13px;
-  transition: .2s;
 }
 
-.news-item:hover {
-  padding-left: 15px;
-  background: #FAFAF7;
-}
-
-.news-item time {
-  font-weight: 800;
-  color: #A68A00;
-  min-width: 80px;
-}
-
-.news-item span {
-  font-weight: 600;
+.news-body {
+  color: #484646;
+  max-width: 65ch;
 }
 
 /* CONTACT */
@@ -550,60 +530,61 @@ h2 {
 .contact {
   background: var(--ink);
   color: white;
-  text-align: center;
-  padding: 110px 10%;
 }
 
 .contact .label {
   color: var(--yellow);
 }
 
-.contact h2 {
-  font-size: clamp(36px, 6vw, 65px);
-  margin-bottom: 15px;
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 3vw, 44px);
 }
 
-.contact p {
-  color: #BBBBBB;
-  font-size: 13px;
-  margin-bottom: 35px;
+.contact-panel {
+  padding: clamp(18px, 4vw, 34px);
+  border: 1px solid #585858;
+  border-radius: 8px;
 }
 
-.contact-email {
-  margin: 35px auto;
-  display: flex;
-  flex-direction: column;
+.contact-panel h3 {
+  margin-bottom: 14px;
+  font-size: 16px;
+}
+
+.contact-address {
+  color: var(--yellow);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+.social-list {
+  display: grid;
   gap: 8px;
+  list-style: none;
 }
 
-.contact-email span {
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 2px;
-  color: var(--yellow);
+.social-list a {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid #585858;
+  border-radius: 4px;
 }
 
-.contact-email a {
-  font-size: clamp(19px, 3vw, 28px);
-  font-weight: 800;
-  letter-spacing: .5px;
-  transition: .2s;
-  overflow-wrap: anywhere;
-}
-
-.contact-email a:hover {
-  color: var(--yellow);
-}
-
-.contact .btn {
-  background: var(--yellow);
-  color: var(--ink);
+.social-list a:hover,
+.social-list a:focus-visible {
   border-color: var(--yellow);
+  color: var(--yellow);
 }
 
-.contact .btn:hover {
-  background: white;
-  border-color: white;
+.social-list small {
+  display: block;
+  font-size: 12px;
+  color: #ccc;
 }
 
 /* FOOTER */
@@ -623,7 +604,19 @@ footer small {
   font-weight: 600;
 }
 
-/* ANIMATION */
+.footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.footer-links a:hover,
+.footer-links a:focus-visible {
+  text-decoration: underline;
+}
 
 /* RESPONSIVE */
 
@@ -679,10 +672,6 @@ footer small {
     margin-bottom: 35px;
   }
 
-  .section-heading small {
-    display: none;
-  }
-
   .about-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 25px;
@@ -695,16 +684,7 @@ footer small {
   /* PROJECTS MOBILE */
 
   .projects-list {
-    gap: 28px;
-  }
-
-  .project-card {
     grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-  }
-
-  .project-art {
-    min-height: 260px;
   }
 
   .project-icon {
@@ -787,21 +767,13 @@ footer small {
     font-size: 22px;
   }
 
+  .news-item,
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .news-item {
-    gap: 15px;
-    flex-wrap: wrap;
-  }
-
-  .contact {
-    padding: 80px 7%;
-  }
-
-  .contact h2 {
-    font-size: 36px;
-  }
-
-  .contact-email a {
-    font-size: 20px;
+    gap: 6px;
   }
 
   footer {
@@ -952,11 +924,108 @@ html:has(.logo-intro[open]) {
 
 </div>
 
+<!-- NEWS -->
+
+<section class="news" id="news">
+
+  <div class="label">NEWS</div>
+
+  <h2>お知らせ</h2>
+
+  <ul class="news-list" id="news-list" hidden></ul>
+  <p id="news-status" role="status" hidden></p>
+  <noscript><p><a href="data/news.json">お知らせの一覧を開く</a></p></noscript>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section class="projects" id="projects">
+
+  <div class="label">PROJECTS</div>
+
+  <h2>プロジェクト</h2>
+
+  <div class="projects-list">
+
+    <!-- PROJECT 001 : MAMA RANGER -->
+
+    <a
+      class="project-card mama-card"
+      href="project/mamarenger.html"
+    >
+
+      <div class="project-art mama-art">
+
+        <img
+          src="images/hero_mama_transparent.png"
+          alt="ママレンジャーナリング"
+          class="project-icon"
+        >
+
+      </div>
+
+      <div class="project-info">
+
+        <div class="number">PROJECT 001</div>
+
+        <h3>ママレンジャーナリング</h3>
+
+        <p>
+          子育てに関する課題に目を向け、
+          新しいアイデアや仕組みを通じて
+          より良い環境づくりを目指すプロジェクト。
+        </p>
+
+        <span class="link">プロジェクトの詳細へ →</span>
+
+      </div>
+
+    </a>
+
+    <!-- PROJECT 002 : POSITIVE FINGER -->
+
+    <a
+      class="project-card positive-card"
+      href="project/positivefinger.html"
+    >
+
+      <div class="project-art positive-art">
+
+        <img
+          src="images/positivefinger-icon.png"
+          alt="ポジティブフィンガー"
+          class="project-icon"
+        >
+
+      </div>
+
+      <div class="project-info">
+
+        <div class="number">PROJECT 002</div>
+
+        <h3>ポジティブフィンガー</h3>
+
+        <p>
+          ポジティブな言葉を広げ、より良いコミュニケーションの
+          実現を目指すキーボード連携型プロジェクト。
+        </p>
+
+        <span class="link">プロジェクトの詳細へ →</span>
+
+      </div>
+
+    </a>
+
+  </div>
+
+</section>
+
 <!-- ABOUT -->
 
 <section class="about" id="about">
 
-  <div class="label">01 / ABOUT</div>
+  <div class="label">ABOUT</div>
 
   <h2>CAN GO→について</h2>
 
@@ -970,7 +1039,7 @@ html:has(.logo-intro[open]) {
     </h3>
 
     <p>
-      CAN GO→は、学校での活動から生まれたプロジェクトチームです。
+      CAN GO→は、日南高校での活動から生まれたプロジェクトチームです。
       身近な課題や社会の問題に目を向け、企画・開発を通じて
       新しい解決策を生み出すことを目指しています。
       小さなアイデアから、実際に使われるサービスへ。
@@ -988,7 +1057,7 @@ html:has(.logo-intro[open]) {
   <div class="who-header">
 
     <div>
-      <div class="label">02 / WHO WE ARE</div>
+      <div class="label">WHO WE ARE</div>
       <h2>私たちについて。</h2>
     </div>
 
@@ -1062,97 +1131,11 @@ html:has(.logo-intro[open]) {
 
 </section>
 
-<!-- PROJECTS -->
-
-<section class="projects" id="projects">
-
-  <div class="label">03 / PROJECTS</div>
-
-  <div class="section-heading">
-    <h2>プロジェクト</h2>
-    <small>OUR WORKS ↘</small>
-  </div>
-
-  <div class="projects-list">
-
-    <!-- PROJECT 001 : MAMA RANGER -->
-
-    <a
-      class="project-card mama-card"
-      href="project/mamarenger.html"
-    >
-
-      <div class="project-art mama-art">
-
-        <img
-          src="images/hero_mama_transparent.png"
-          alt="ママレンジャーナリング"
-          class="project-icon"
-        >
-
-      </div>
-
-      <div class="project-info">
-
-        <div class="number">PROJECT 001</div>
-
-        <h3>ママレンジャーナリング</h3>
-
-        <p>
-          子育てに関する課題に目を向け、
-          新しいアイデアや仕組みを通じて
-          より良い環境づくりを目指すプロジェクト。
-        </p>
-
-        <span class="link">VIEW PROJECT　→</span>
-
-      </div>
-
-    </a>
-
-    <!-- PROJECT 002 : POSITIVE FINGER -->
-
-    <a
-      class="project-card positive-card"
-      href="project/positivefinger.html"
-    >
-
-      <div class="project-art positive-art">
-
-        <img
-          src="images/positivefinger-icon.png"
-          alt="ポジティブフィンガー"
-          class="project-icon"
-        >
-
-      </div>
-
-      <div class="project-info">
-
-        <div class="number">PROJECT 002</div>
-
-        <h3>ポジティブフィンガー</h3>
-
-        <p>
-          ポジティブな言葉を広げ、より良いコミュニケーションの
-          実現を目指すキーボード連携型プロジェクト。
-        </p>
-
-        <span class="link">VIEW PROJECT　→</span>
-
-      </div>
-
-    </a>
-
-  </div>
-
-</section>
-
 <!-- MEMBERS -->
 
 <section class="members" id="members">
 
-  <div class="label">04 / OUR TEAM</div>
+  <div class="label">OUR TEAM</div>
 
   <h2>メンバー</h2>
 
@@ -1168,57 +1151,41 @@ html:has(.logo-intro[open]) {
     </div>
 
     <a href="members.html" class="members-link">
-      MEET OUR MEMBERS <span>→</span>
+      メンバー紹介を見る <span aria-hidden="true">→</span>
     </a>
 
   </div>
-
-</section>
-
-<!-- NEWS -->
-
-<section class="news" id="news">
-
-  <div class="label">05 / NEWS</div>
-
-  <h2>お知らせ</h2>
-
-  <ul class="news-list" id="news-list" hidden></ul>
-  <p id="news-status" role="status" hidden></p>
-  <noscript><p><a href="data/news.json">お知らせの一覧を開く</a></p></noscript>
 
 </section>
 
 <!-- CONTACT -->
 
-<section class="contact" id="contact">
-
-  <div class="label">06 / CONTACT</div>
-
-  <h2>Let's move forward.</h2>
-
-  <p>
-    CAN GO→の活動やプロジェクトについてのお問い合わせは、
-    以下のメールアドレスまでご連絡ください。
-  </p>
-
-  <div class="contact-email">
-
-    <span>OFFICIAL CONTACT EMAIL</span>
-
-    <a href="mailto:cango.office@gmail.com">
-      cango.office@gmail.com
-    </a>
-
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="label">CONTACT &amp; SOCIAL</div>
+  <h2 id="contact-title">お問い合わせ・SNS</h2>
+  <div class="contact-grid">
+    <div class="contact-panel">
+      <h3>活動についてのお問い合わせ</h3>
+      <a class="contact-address" href="mailto:cango.office@gmail.com">cango.office@gmail.com</a>
+    </div>
+    <div class="contact-panel">
+      <h3>SNSで活動を見る</h3>
+      <ul class="social-list">
+        <li>
+          <a href="https://www.instagram.com/cango.team/">
+            <span><strong>Instagram</strong><small>@cango.team</small></span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.youtube.com/@cango_next">
+            <span><strong>YouTube</strong><small>@cango_next</small></span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </li>
+      </ul>
+    </div>
   </div>
-
-  <a
-    class="btn"
-    href="mailto:cango.office@gmail.com?subject=Can%20go%E2%86%92%20%E3%81%B8%E3%81%AE%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B"
-  >
-    メールを作成する <span>→</span>
-  </a>
-
 </section>
 
 </main>
@@ -1231,9 +1198,14 @@ html:has(.logo-intro[open]) {
     <img src="images/cango-logo.svg" alt="CAN GO→" width="4080" height="870">
   </a>
 
-  <small>
-    © 2026 CAN GO→. All Rights Reserved.
-  </small>
+  <nav class="footer-links" aria-label="フッターメニュー">
+    <a href="#news">お知らせ</a>
+    <a href="#projects">プロジェクト</a>
+    <a href="members.html">メンバー</a>
+    <a href="https://www.instagram.com/cango.team/">Instagram ↗</a>
+    <a href="https://www.youtube.com/@cango_next">YouTube ↗</a>
+  </nav>
+  <small>© 2026 CAN GO→</small>
 
 </footer>
 
