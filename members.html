@@ -44,46 +44,6 @@ a {
   text-decoration: none;
 }
 
-/* HEADER */
-header {
-  height: 78px;
-  padding: 0 8%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: white;
-  border-bottom: 2px solid var(--ink);
-  position: sticky;
-  top: 0;
-  z-index: 100;
-}
-
-.logo {
-  font-size: 27px;
-  font-weight: 900;
-  letter-spacing: -1.8px;
-}
-
-.logo span {
-  color: #D4A900;
-}
-
-nav {
-  display: flex;
-  gap: 32px;
-  align-items: center;
-}
-
-nav a {
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-}
-
-nav a:hover {
-  color: #B18D00;
-}
-
 /* HERO */
 .hero {
   background: var(--yellow);
@@ -138,7 +98,7 @@ h2 {
 /* MEMBER GRID */
 .member-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
 }
 
@@ -171,14 +131,6 @@ h2 {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  object-position: center;
-  display: block;
-}
-
-.member-visual img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
   object-position: center;
   display: block;
   transition: transform .4s;
@@ -268,33 +220,17 @@ footer small {
   }
 
   .member-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media(max-width: 550px) {
-  header {
-    padding: 0 6%;
-  }
-
-  nav {
-    gap: 12px;
-  }
-
-  nav a {
-    font-size: 9px;
-  }
-
   h1 {
     letter-spacing: -3px;
   }
 
   .member-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .member-visual {
-    height: 260px;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   footer {
@@ -303,17 +239,23 @@ footer small {
   }
 }
 </style>
+<link rel="icon" type="image/svg+xml" href="images/cango-arrow.svg">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
 </head>
 
-<body>
+<body class="page-members">
 
-<header>
-  <a class="logo" href="index.html">CAN GO<span>→</span></a>
+<header class="site-header has-menu">
+  <a class="site-brand" href="index.html" aria-label="CAN GO→ ホーム">
+    <img src="images/cango-logo.svg" alt="CAN GO→" width="4080" height="870">
+  </a>
 
-  <nav>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">メニュー</button>
+  <nav class="site-nav" id="main-nav" aria-label="メインメニュー">
     <a href="index.html#about">ABOUT</a>
     <a href="index.html#projects">PROJECTS</a>
-    <a href="members.html">MEMBERS</a>
+    <a href="members.html" aria-current="page">MEMBERS</a>
     <a href="index.html#news">NEWS</a>
     <a href="index.html#contact">CONTACT</a>
   </nav>
@@ -343,7 +285,7 @@ footer small {
     <!-- MEMBER 01 -->
     <article class="member-card">
       <div class="member-visual">
-        <img src="images/member01.gif" alt="メンバー01">
+        <img src="images/member01.gif" alt="">
       </div>
       <div class="member-info">
         <div class="member-number">MEMBER 01</div>
@@ -359,7 +301,7 @@ footer small {
     <!-- MEMBER 02 -->
     <article class="member-card">
       <div class="member-visual">
-        <img src="images/member02.gif" alt="メンバー02">
+        <img src="images/member02.gif" alt="">
       </div>
       <div class="member-info">
         <div class="member-number">MEMBER 02</div>
@@ -375,7 +317,7 @@ footer small {
     <!-- MEMBER 03 -->
     <article class="member-card">
       <div class="member-visual">
-        <img src="images/member03.gif" alt="メンバー03">
+        <img src="images/member03.gif" alt="">
       </div>
       <div class="member-info">
         <div class="member-number">MEMBER 03</div>
@@ -391,7 +333,7 @@ footer small {
     <!-- MEMBER 04 -->
     <article class="member-card">
       <div class="member-visual">
-        <img src="images/member04.gif" alt="メンバー04">
+        <img src="images/member04.gif" alt="">
       </div>
       <div class="member-info">
         <div class="member-number">MEMBER 04</div>
@@ -407,26 +349,10 @@ footer small {
     <!-- MEMBER 05 -->
     <article class="member-card">
       <div class="member-visual">
-        <img src="images/member05.gif" alt="メンバー05">
+        <img src="images/member06.gif" alt="">
       </div>
       <div class="member-info">
         <div class="member-number">MEMBER 05</div>
-        <span class="member-role">DESIGN / PR</span>
-        <h3 class="member-name">フォンフォン</h3>
-        <p class="member-text">
-          デザインや広報活動を担当。
-          プロジェクトの魅力を分かりやすく伝えます。
-        </p>
-      </div>
-    </article>
-
-    <!-- MEMBER 06 -->
-    <article class="member-card">
-      <div class="member-visual">
-        <img src="images/member06.gif" alt="メンバー06">
-      </div>
-      <div class="member-info">
-        <div class="member-number">MEMBER 06</div>
         <span class="member-role">TECHNICAL SUPPORT</span>
         <h3 class="member-name">けんけんぱ</h3>
         <p class="member-text">
@@ -451,8 +377,10 @@ footer small {
 </main>
 
 <!-- FOOTER -->
-<footer>
-  <a class="logo" href="index.html">CAN GO<span>→</span></a>
+<footer class="site-footer">
+  <a class="site-brand" href="index.html" aria-label="CAN GO→ ホーム">
+    <img src="images/cango-logo.svg" alt="CAN GO→" width="4080" height="870">
+  </a>
   <small>© 2026 CAN GO→. All Rights Reserved.</small>
 </footer>
 

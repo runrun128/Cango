@@ -1,0 +1,163 @@
+html {
+  scroll-padding-top: 90px;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  height: auto;
+  min-height: 78px;
+  padding: 10px clamp(16px, 6vw, 120px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: white;
+  border-bottom: 2px solid var(--ink);
+}
+
+.site-brand {
+  display: block;
+  flex: 0 0 auto;
+  width: clamp(118px, 19vw, 175px);
+}
+
+.site-brand img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px clamp(12px, 2vw, 30px);
+}
+
+.site-nav a {
+  padding: 8px 0;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .1em;
+}
+
+.site-nav a:hover,
+.site-nav [aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: .35em;
+}
+
+.menu-toggle {
+  display: none;
+  padding: 8px 12px;
+  border: 1px solid var(--ink);
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.site-header .back {
+  min-width: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.site-footer {
+  flex-wrap: wrap;
+  gap: 14px 24px;
+}
+
+main {
+  overflow-wrap: anywhere;
+}
+
+main img {
+  max-width: 100%;
+}
+
+.hero-inner,
+.hero-content,
+.members-content > *,
+.project-card > * {
+  min-width: 0;
+}
+
+.page-home .news-list {
+  padding: 0;
+  list-style: none;
+}
+
+.page-home .news-item {
+  align-items: baseline;
+}
+
+.news-item a {
+  min-width: 0;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .24em;
+}
+
+.page-home .news-item time {
+  min-width: 6.8em;
+  color: #785f00;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 735px) {
+  .site-header {
+    min-height: 66px;
+    flex-wrap: wrap;
+  }
+
+  .site-header.has-menu:not([data-menu-ready]) {
+    position: relative;
+  }
+
+  .site-nav {
+    width: 100%;
+  }
+
+  .site-header[data-menu-ready] .menu-toggle {
+    display: block;
+  }
+
+  .site-header[data-menu-ready] .site-nav {
+    display: none;
+    position: absolute;
+    inset: 100% 0 auto;
+    width: auto;
+    padding: 10px clamp(16px, 6vw, 120px);
+    background: white;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .site-header[data-menu-ready] .menu-toggle[aria-expanded="true"] + .site-nav {
+    display: grid;
+  }
+
+  .site-nav a {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .page-home h1,
+  .page-members h1 {
+    font-size: clamp(42px, 11.5vw, 68px);
+  }
+
+  .page-project h1 {
+    font-size: clamp(34px, 10.5vw, 56px);
+  }
+
+  .page-home .news-item {
+    flex-direction: column;
+    gap: 4px;
+  }
+}

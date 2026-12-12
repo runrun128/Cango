@@ -1,0 +1,115 @@
+:root {
+  --ink: #222;
+  --yellow: #ffd32d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #fafaf7;
+  font: 16px/1.6 system-ui, sans-serif;
+}
+
+main {
+  width: min(100% - 32px, 760px);
+  margin: clamp(24px, 7vw, 72px) auto;
+}
+
+h1,
+h2 {
+  line-height: 1.25;
+}
+
+a {
+  color: inherit;
+}
+
+.entry-list {
+  display: grid;
+  gap: 18px;
+}
+
+fieldset,
+#output-panel {
+  min-width: 0;
+  margin: 0;
+  padding: clamp(14px, 4vw, 24px);
+  border: 1px solid #bebeb8;
+  border-radius: 8px;
+  background: white;
+}
+
+legend,
+label {
+  font-weight: 700;
+}
+
+label {
+  display: block;
+  margin-bottom: 12px;
+}
+
+input,
+textarea {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px 10px;
+  border: 1px solid #767670;
+  border-radius: 4px;
+  color: var(--ink);
+  background: white;
+  font: inherit;
+}
+
+textarea {
+  font: 13px/1.5 ui-monospace, monospace;
+  resize: vertical;
+}
+
+button,
+.editor-actions a {
+  padding: 8px 12px;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  color: var(--ink);
+  background: white;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button[type="submit"],
+#copy-news {
+  background: var(--yellow);
+}
+
+.editor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0;
+}
+
+#news-preview {
+  padding-left: 1.3em;
+}
+
+#news-preview time {
+  display: inline-block;
+  margin-right: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+#editor-status:empty,
+#export-status:empty {
+  margin: 0;
+}
+
+#editor-status[data-error] {
+  color: #9e2222;
+}

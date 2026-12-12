@@ -54,67 +54,16 @@ button {
   font: inherit;
 }
 
-/* HEADER */
-
-header {
-  height: 78px;
-  padding: 0 8%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: white;
-  border-bottom: 2px solid var(--ink);
-  position: sticky;
-  top: 0;
-  z-index: 100;
-}
-
-.logo {
-  font-size: 27px;
-  font-weight: 900;
-  letter-spacing: -1.8px;
-  white-space: nowrap;
-}
-
-.logo span {
-  color: #D4A900;
-}
-
-nav {
-  display: flex;
-  gap: 30px;
-  align-items: center;
-}
-
-nav a {
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-  transition: .2s;
-}
-
-nav a:hover {
-  color: #B18D00;
-}
-
-.menu {
-  display: none;
-  border: 0;
-  background: none;
-  font-size: 25px;
-  cursor: pointer;
-  color: var(--ink);
-}
-
 /* HERO */
 
 .hero {
   min-height: 650px;
   background: var(--yellow);
   padding: 100px 12%;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  position: relative;
+  gap: clamp(20px, 5vw, 80px);
   overflow: hidden;
   border-bottom: 2px solid var(--ink);
 }
@@ -134,7 +83,7 @@ nav a:hover {
 h1 {
   font-size: clamp(55px, 8vw, 105px);
   line-height: 1.03;
-  letter-spacing: -5px;
+  letter-spacing: -.02em;
   font-weight: 900;
 }
 
@@ -174,35 +123,20 @@ h1 span {
 /* HERO DECORATION */
 
 .hero-decoration {
-  position: absolute;
-  right: 9%;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 310px;
-  height: 310px;
-  border: 4px solid var(--ink);
+  display: grid;
+  place-items: center;
+  width: clamp(130px, 23vw, 300px);
+  aspect-ratio: 1;
+  border: 3px solid var(--ink);
   border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 175px;
-  font-weight: 900;
-  line-height: 1;
-  background: var(--yellow);
-  z-index: 1;
-  pointer-events: none;
+  background: #fffaf0;
+  box-shadow: 8px 8px 0 var(--ink);
 }
 
-.hero-decoration::after {
-  content: "";
-  position: absolute;
-  width: 85px;
-  height: 85px;
-  background: var(--ink);
-  border-radius: 50%;
-  right: -25px;
-  top: -20px;
-  z-index: -1;
+.hero-arrow {
+  display: block;
+  width: 72%;
+  height: auto;
 }
 
 /* COMMON */
@@ -246,7 +180,7 @@ h2 {
 
 .about-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 70px;
   align-items: start;
 }
@@ -322,7 +256,7 @@ h2 {
 
 .who-content {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 65px;
   margin-top: 75px;
   align-items: start;
@@ -347,7 +281,7 @@ h2 {
 
 .who-values {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   margin-top: 75px;
   border-top: 2px solid var(--ink);
 }
@@ -381,7 +315,7 @@ h2 {
 
 .projects-list {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 32px;
 }
 
@@ -389,7 +323,7 @@ h2 {
 
 .project-card {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0;
   background: white;
   border: 2px solid var(--ink);
@@ -691,43 +625,12 @@ footer small {
 
 /* ANIMATION */
 
-.reveal {
-  opacity: 0;
-  transform: translateY(25px);
-  transition: opacity .7s, transform .7s;
-}
-
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
 /* RESPONSIVE */
 
 @media(max-width: 900px) {
-  header {
-    padding: 0 6%;
-  }
-
-  nav {
-    gap: 18px;
-  }
-
-  nav a {
-    font-size: 10px;
-  }
-
   .hero {
     padding: 85px 7%;
     min-height: 570px;
-  }
-
-  .hero-decoration {
-    width: 220px;
-    height: 220px;
-    font-size: 125px;
-    right: -25px;
-    opacity: .25;
   }
 
   section {
@@ -750,53 +653,21 @@ footer small {
 /* MOBILE */
 
 @media(max-width: 600px) {
-  header {
-    height: 68px;
-    padding: 0 6%;
-  }
-
-  .menu {
-    display: block;
-  }
-
-  nav {
-    display: none;
-    position: absolute;
-    top: 68px;
-    left: 0;
-    width: 100%;
-    padding: 25px 7%;
-    background: white;
-    border-bottom: 2px solid var(--ink);
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 22px;
-  }
-
-  nav.open {
-    display: flex;
-  }
-
-  nav a {
-    font-size: 12px;
-  }
-
   .hero {
-    min-height: 560px;
-    padding: 75px 7%;
+    min-height: 0;
+    padding: 55px 7% 45px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-decoration {
+    justify-self: end;
+    width: clamp(92px, 23vw, 130px);
+    border-width: 2px;
+    box-shadow: 5px 5px 0 var(--ink);
   }
 
   h1 {
     font-size: clamp(52px, 12vw, 75px);
-    letter-spacing: -3px;
-  }
-
-  .hero-decoration {
-    width: 190px;
-    height: 190px;
-    font-size: 110px;
-    right: -45px;
-    top: 77%;
   }
 
   section {
@@ -813,7 +684,7 @@ footer small {
   }
 
   .about-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 25px;
   }
 
@@ -828,7 +699,7 @@ footer small {
   }
 
   .project-card {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0;
   }
 
@@ -882,7 +753,7 @@ footer small {
   }
 
   .who-content {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 25px;
     margin-top: 50px;
   }
@@ -896,7 +767,7 @@ footer small {
   }
 
   .who-values {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     margin-top: 45px;
   }
 
@@ -940,103 +811,66 @@ footer small {
   }
 }
 
-/* =================================
-   CAN GO→ BRAND ASSETS & INTRO
-================================= */
-
-.brand-logo {
-  display: block;
-  width: 175px;
-  height: auto;
-  object-fit: contain;
-}
-
-.hero-arrow {
-  display: block;
-  position: relative;
-  z-index: 2;
-  width: 175px;
-  height: 175px;
-  object-fit: contain;
-  transition: transform .4s ease;
-}
-
-.hero-decoration:hover .hero-arrow {
-  transform: translateX(12px);
-}
+/* LOGO INTRO */
 
 .logo-intro {
   position: fixed;
   inset: 0;
-  z-index: 9999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--yellow);
-  opacity: 1;
-  visibility: visible;
-  transition: opacity .8s ease, visibility .8s ease;
-}
-
-.logo-intro video {
-  display: block;
-  width: min(62vw, 580px);
-  max-height: 72vh;
-  object-fit: contain;
-}
-
-.logo-intro.hide {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-#skipIntro {
-  position: absolute;
-  right: 8%;
-  bottom: 40px;
-  padding: 12px 20px;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: white;
   color: var(--ink);
-  background: transparent;
+}
+
+.logo-intro[open] {
+  display: grid;
+  place-items: center;
+}
+
+.logo-intro::backdrop {
+  background: white;
+}
+
+html:has(.logo-intro[open]) {
+  overflow: hidden;
+}
+
+/* The source video has wide white margins around the logo. */
+.logo-intro video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(152vw, 270vh);
+  width: min(152vw, 270dvh);
+  max-width: none;
+  height: auto;
+  transform: translate(-50%, -50%);
+  filter: brightness(1.018);
+}
+
+.logo-intro button {
+  position: absolute;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  padding: 10px 16px;
+  color: var(--ink);
+  background: white;
   border: 1px solid var(--ink);
-  font-size: 11px;
+  border-radius: 4px;
+  font-size: 13px;
   font-weight: 800;
-  letter-spacing: 2px;
   cursor: pointer;
-  transition: .25s;
 }
 
-#skipIntro:hover {
-  color: white;
+.logo-intro button:hover {
   background: var(--ink);
-}
-
-@media(max-width: 900px) {
-  .hero-arrow {
-    width: 125px;
-    height: 125px;
-  }
-}
-
-@media(max-width: 600px) {
-  .brand-logo {
-    width: 145px;
-  }
-
-  .hero-arrow {
-    width: 110px;
-    height: 110px;
-  }
-
-  .logo-intro video {
-    width: 76vw;
-    max-height: 68vh;
-  }
-
-  #skipIntro {
-    right: 7%;
-    bottom: 25px;
-  }
+  color: white;
 }
 
 /* REDUCED MOTION */
@@ -1050,39 +884,33 @@ footer small {
     animation-duration: .01ms !important;
   }
 
-  .reveal {
-    opacity: 1;
-    transform: none;
-  }
 }
 </style>
+<link rel="icon" type="image/svg+xml" href="images/cango-arrow.svg">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
+<script src="assets/intro.js" defer></script>
+<script type="module" src="assets/news-list.js"></script>
 </head>
 
-<body>
+<body class="page-home">
 
-<!-- CAN GO→ LOGO INTRO -->
-<div class="logo-intro" id="logoIntro" aria-label="CAN GO→">
-  <video id="logoIntroVideo" autoplay muted playsinline preload="auto">
+<dialog class="logo-intro" id="logo-intro" aria-label="CAN GO→ ロゴアニメーション">
+  <video muted playsinline preload="none" aria-hidden="true" width="1920" height="1080">
     <source src="videos/cango-logo-animation.mp4" type="video/mp4">
   </video>
-  <button id="skipIntro" type="button" aria-label="イントロをスキップ">SKIP →</button>
-</div>
+  <button type="button" autofocus>スキップ →</button>
+</dialog>
 
 <!-- HEADER -->
 
-<header>
-  <a class="logo" href="index.html" aria-label="CAN GO→ ホーム">
-    <img src="images/cango-logo.svg" alt="CAN GO→" class="brand-logo">
+<header class="site-header has-menu">
+  <a class="site-brand" href="index.html" aria-label="CAN GO→ ホーム">
+    <img src="images/cango-logo.svg" alt="CAN GO→" width="4080" height="870">
   </a>
 
-  <button
-    class="menu"
-    aria-label="メニューを開く"
-    aria-expanded="false"
-    aria-controls="main-nav"
-  >☰</button>
-
-  <nav id="main-nav">
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">メニュー</button>
+  <nav class="site-nav" id="main-nav" aria-label="メインメニュー">
     <a href="#about">ABOUT</a>
     <a href="#who-we-are">WHO WE ARE</a>
     <a href="#projects">PROJECTS</a>
@@ -1119,7 +947,7 @@ footer small {
   </div>
 
   <div class="hero-decoration" aria-hidden="true">
-    <img src="images/cango-arrow.svg" alt="" class="hero-arrow">
+    <img src="images/cango-arrow.svg" alt="" class="hero-arrow" width="1750" height="1595">
   </div>
 
 </div>
@@ -1132,7 +960,7 @@ footer small {
 
   <h2>CAN GO→について</h2>
 
-  <div class="about-grid reveal">
+  <div class="about-grid">
 
     <h3>
       アイデアを考えるだけで終わらせない。<br>
@@ -1172,7 +1000,7 @@ footer small {
 
   <!-- TEAM PHOTO -->
 
-  <div class="reveal">
+  <div>
 
     <img
       src="images/team-photo.jpg"
@@ -1189,7 +1017,7 @@ footer small {
 
   <!-- INTRODUCTION -->
 
-  <div class="who-content reveal">
+  <div class="who-content">
 
     <h3>
       Ideas don't move themselves.<br>
@@ -1213,7 +1041,7 @@ footer small {
 
   <!-- OUR VALUES -->
 
-  <div class="who-values reveal">
+  <div class="who-values">
 
     <div class="who-value">
       <strong>01 / MISSION</strong>
@@ -1250,7 +1078,7 @@ footer small {
     <!-- PROJECT 001 : MAMA RANGER -->
 
     <a
-      class="project-card mama-card reveal"
+      class="project-card mama-card"
       href="project/mamarenger.html"
     >
 
@@ -1285,7 +1113,7 @@ footer small {
     <!-- PROJECT 002 : POSITIVE FINGER -->
 
     <a
-      class="project-card positive-card reveal"
+      class="project-card positive-card"
       href="project/positivefinger.html"
     >
 
@@ -1328,7 +1156,7 @@ footer small {
 
   <h2>メンバー</h2>
 
-  <div class="members-content reveal">
+  <div class="members-content">
 
     <div>
       <h3>Ideas are created by people.</h3>
@@ -1355,24 +1183,9 @@ footer small {
 
   <h2>お知らせ</h2>
 
-  <div class="news-list">
-
-    <div class="news-item">
-      <time datetime="2026-11">2026.11</time>
-      <span>CAN GO→ 公式サイト制作</span>
-    </div>
-
-    <div class="news-item">
-      <time datetime="2026-11">2026.11</time>
-      <span>PROJECT 001 ママレンジャーナリング</span>
-    </div>
-
-    <div class="news-item">
-      <time datetime="2026-11">2026.11</time>
-      <span>PROJECT 002 ポジティブフィンガー</span>
-    </div>
-
-  </div>
+  <ul class="news-list" id="news-list" hidden></ul>
+  <p id="news-status" role="status" hidden></p>
+  <noscript><p><a href="data/news.json">お知らせの一覧を開く</a></p></noscript>
 
 </section>
 
@@ -1412,10 +1225,10 @@ footer small {
 
 <!-- FOOTER -->
 
-<footer>
+<footer class="site-footer">
 
-  <a class="logo" href="index.html" aria-label="CAN GO→ ホーム">
-    <img src="images/cango-logo.svg" alt="CAN GO→" class="brand-logo">
+  <a class="site-brand" href="index.html" aria-label="CAN GO→ ホーム">
+    <img src="images/cango-logo.svg" alt="CAN GO→" width="4080" height="870">
   </a>
 
   <small>
@@ -1423,140 +1236,6 @@ footer small {
   </small>
 
 </footer>
-
-<!-- JAVASCRIPT -->
-
-<script>
-
-// Mobile Navigation
-
-const menuButton = document.querySelector('.menu');
-const nav = document.querySelector('#main-nav');
-
-menuButton.addEventListener('click', () => {
-
-  const isOpen = nav.classList.toggle('open');
-
-  menuButton.setAttribute('aria-expanded', String(isOpen));
-
-  menuButton.setAttribute(
-    'aria-label',
-    isOpen ? 'メニューを閉じる' : 'メニューを開く'
-  );
-
-  menuButton.textContent = isOpen ? '×' : '☰';
-
-});
-
-// Close menu after clicking a link
-
-document.querySelectorAll('#main-nav a').forEach(link => {
-
-  link.addEventListener('click', () => {
-
-    nav.classList.remove('open');
-
-    menuButton.setAttribute('aria-expanded', 'false');
-    menuButton.setAttribute('aria-label', 'メニューを開く');
-    menuButton.textContent = '☰';
-
-  });
-
-});
-
-// Scroll Reveal
-
-const revealElements = document.querySelectorAll('.reveal');
-
-if ('IntersectionObserver' in window) {
-
-  const observer = new IntersectionObserver(entries => {
-
-    entries.forEach(entry => {
-
-      if (entry.isIntersecting) {
-
-        entry.target.classList.add('visible');
-
-        observer.unobserve(entry.target);
-
-      }
-
-    });
-
-  }, {
-    threshold: 0.12
-  });
-
-  revealElements.forEach(element => {
-    observer.observe(element);
-  });
-
-} else {
-
-  revealElements.forEach(element => {
-    element.classList.add('visible');
-  });
-
-}
-
-// =================================
-// CAN GO→ LOGO INTRO CONTROL
-// =================================
-
-(() => {
-  const intro = document.getElementById('logoIntro');
-  const video = document.getElementById('logoIntroVideo');
-  const skip = document.getElementById('skipIntro');
-
-  if (!intro || !video || !skip) return;
-
-  let finished = false;
-  let fallbackTimer;
-
-  const finishIntro = () => {
-    if (finished) return;
-    finished = true;
-
-    if (fallbackTimer) clearTimeout(fallbackTimer);
-    intro.classList.add('hide');
-    video.pause();
-
-    try {
-      sessionStorage.setItem('cangoIntroPlayed', 'true');
-    } catch (error) {
-      // sessionStorageが使えない環境でもサイト表示は継続
-    }
-  };
-
-  let alreadyPlayed = false;
-  try {
-    alreadyPlayed = sessionStorage.getItem('cangoIntroPlayed') === 'true';
-  } catch (error) {
-    // sessionStorageが使えない場合は通常再生
-  }
-
-  const reducedMotion = window.matchMedia &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  if (alreadyPlayed || reducedMotion) {
-    finishIntro();
-    return;
-  }
-
-  video.addEventListener('ended', finishIntro, { once: true });
-  video.addEventListener('error', finishIntro, { once: true });
-  skip.addEventListener('click', finishIntro, { once: true });
-
-  fallbackTimer = setTimeout(finishIntro, 12000);
-
-  const playPromise = video.play();
-  if (playPromise && typeof playPromise.catch === 'function') {
-    playPromise.catch(finishIntro);
-  }
-})();
-
-</script>
 
 </body>
 </html>

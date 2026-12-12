@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>お知らせ編集 | CAN GO→</title>
+  <link rel="icon" type="image/svg+xml" href="images/cango-arrow.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/news-editor.css">
+  <script type="module" src="assets/news-editor.js"></script>
+</head>
+<body class="page-editor">
+  <header class="site-header">
+    <a class="site-brand" href="index.html" aria-label="CAN GO→ ホーム">
+      <img src="images/cango-logo.svg" alt="CAN GO→" width="4080" height="870">
+    </a>
+    <a class="back" href="index.html#news">← お知らせへ</a>
+  </header>
+  <main>
+    <h1>お知らせ編集</h1>
+    <p>追加・修正したあと、JSONをコピーしてGitHubの編集画面でファイル全体を貼り替え、変更を保存してください。</p>
+    <p id="editor-status" role="status">現在のお知らせを読み込んでいます。</p>
+    <noscript><p>お知らせ編集画面を使うにはJavaScriptを有効にしてください。</p></noscript>
+
+    <form id="news-editor" hidden>
+      <div class="entry-list" id="entries"></div>
+      <div class="editor-actions">
+        <button type="button" id="add-entry">＋ お知らせを追加</button>
+        <button type="submit">プレビューを更新</button>
+      </div>
+    </form>
+
+    <section id="output-panel" aria-labelledby="preview-title" hidden>
+      <h2 id="preview-title">掲載プレビュー</h2>
+      <ul id="news-preview"></ul>
+      <p id="empty-preview" hidden>掲載するお知らせはありません。</p>
+      <div class="editor-actions">
+        <button type="button" id="copy-news">JSONをコピー</button>
+        <button type="button" id="download-news">JSONを保存</button>
+        <a href="https://github.com/runrun128/Cango/edit/main/data/news.json" target="_blank" rel="noopener">GitHubで編集 ↗</a>
+      </div>
+      <p id="export-status" role="status"></p>
+      <label for="news-json">貼り付け用JSON</label>
+      <textarea id="news-json" rows="8" readonly spellcheck="false"></textarea>
+    </section>
+  </main>
+
+  <template id="entry-template">
+    <fieldset>
+      <legend></legend>
+      <label>日付
+        <input name="date" type="text" placeholder="2026-12-12" pattern="[0-9]{4}-[0-9]{2}(-[0-9]{2})?" required>
+      </label>
+      <label>タイトル
+        <input name="title" type="text" required>
+      </label>
+      <label>リンク（任意）
+        <input name="url" type="text" placeholder="project/positivefinger.html" spellcheck="false">
+      </label>
+      <button type="button" data-remove>このお知らせを削除</button>
+    </fieldset>
+  </template>
+</body>
+</html>
