@@ -32,7 +32,7 @@ function markChanged() {
   setStatus('');
 }
 
-function addEntry({ date = '', title = '', body = '', url = '' } = {}) {
+function createEntry({ date = '', title = '', body = '', url = '' } = {}) {
   const field = template.content.firstElementChild.cloneNode(true);
   field.querySelector('[name=date]').value = date;
   field.querySelector('[name=title]').value = title;
@@ -46,7 +46,6 @@ function addEntry({ date = '', title = '', body = '', url = '' } = {}) {
     markChanged();
     (nextField?.querySelector('[name=date]') || addButton).focus();
   });
-  entries.append(field);
   return field;
 }
 
@@ -74,7 +73,8 @@ function updatePreview() {
 
 entries.addEventListener('input', markChanged);
 addButton.addEventListener('click', () => {
-  const field = addEntry();
+  const field = createEntry();
+  entries.prepend(field);
   updateNumbering();
   markChanged();
   field.querySelector('[name=date]').focus();
@@ -107,7 +107,7 @@ document.getElementById('download-news').addEventListener('click', () => {
 
 try {
   const current = await loadNews();
-  current.forEach(entry => addEntry(entry));
+  current.forEach(entry => entries.append(createEntry(entry)));
   updateNumbering();
   form.hidden = false;
   updatePreview();
